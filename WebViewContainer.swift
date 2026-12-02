@@ -19,6 +19,7 @@ struct WebViewContainer: UIViewRepresentable {
         webView.scrollView.backgroundColor = UIColor(red: 4/255, green: 11/255, blue: 14/255, alpha: 1)
         webView.scrollView.bounces = false
         webView.navigationDelegate = context.coordinator
+        webView.uiDelegate = context.coordinator
 
         context.coordinator.webView = webView
         storeManager.webDelegate = context.coordinator
@@ -33,7 +34,7 @@ struct WebViewContainer: UIViewRepresentable {
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 
     @MainActor
-    final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WebBillingDelegate {
+    final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate, WebBillingDelegate {
         let storeManager: StoreManager
         weak var webView: WKWebView?
 
@@ -61,6 +62,26 @@ struct WebViewContainer: UIViewRepresentable {
                     break
                 }
             }
+        }
+
+        func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            if let url = navigationAction.request.url,
+               let scheme = url.scheme?.lowercased(),
+               (scheme == "http" || scheme == "https") {
+                UIApplication.shared.open(url)
+                decisionHandler(.cancel)
+                return
+            }
+            decisionHandler(.allow)
+        }
+
+        func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+            if let url = navigationAction.request.url,
+               let scheme = url.scheme?.lowercased(),
+               (scheme == "http" || scheme == "https") {
+                UIApplication.shared.open(url)
+            }
+            return nil
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {

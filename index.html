@@ -967,6 +967,12 @@
               <div class="action-row" style="margin-top: 10px;">
                 <button class="ghost-btn" id="restorePurchasesBtn" type="button" style="width: 100%;">恢復購買記錄</button>
               </div>
+              <div class="footnote" style="margin-top: 12px; line-height: 1.7;">
+                訂閱週期：1 個月（按月自動續訂）。<br />
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" style="color: var(--primary); font-weight: 700;">使用條款 (Terms of Use / EULA)</a>
+                ｜
+                <a href="https://hang1833.github.io/piancaishike-ios/privacy.html" target="_blank" style="color: var(--primary); font-weight: 700;">隱私權政策 (Privacy Policy)</a>
+              </div>
             </article>
           </div>
         </div>
@@ -1038,7 +1044,12 @@
       <button class="ghost-btn" id="restoreSheetBtn" type="button">恢復購買記錄</button>
       <button class="ghost-btn" id="closeSheet" type="button">稍後再說</button>
     </div>
-    <div class="footnote">七日方案為一次性付款，不會自動續期，滿 7 日後自動回復為僅可查看即日。月費會員每月自動續期，可於 Apple ID 訂閱設定中取消。</div>
+    <div class="footnote" style="line-height: 1.7;">
+      七日方案為一次性付款（7天有效），不會自動續期。月費會員訂閱週期為 1 個月（每月自動續期），可於 Apple ID 訂閱設定中取消。<br />
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" style="color: var(--primary); font-weight: 700;">使用條款 (EULA)</a>
+      ｜
+      <a href="https://hang1833.github.io/piancaishike-ios/privacy.html" target="_blank" style="color: var(--primary); font-weight: 700;">隱私權政策</a>
+    </div>
   </div>
 </div>
 
@@ -2278,8 +2289,8 @@
       if ($('restoreSheetBtn')) $('restoreSheetBtn').addEventListener('click', triggerRestore);
 
       window.applyIosPrices = function (sevenPrice, monthPrice) {
-        if (sevenPrice && $('sevenDayPrice')) $('sevenDayPrice').textContent = sevenPrice;
-        if (monthPrice && $('monthlyPrice')) $('monthlyPrice').textContent = monthPrice;
+        if (sevenPrice && $('sevenDayPrice')) $('sevenDayPrice').textContent = sevenPrice + '（單次購買・7天有效）';
+        if (monthPrice && $('monthlyPrice')) $('monthlyPrice').textContent = monthPrice + ' / 月（每月自動續訂）';
       };
 
       window.notifyIosToast = function (title, msg) {

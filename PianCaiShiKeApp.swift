@@ -6,9 +6,11 @@ struct PianCaiShiKeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            WebViewContainer(storeManager: storeManager)
-                .ignoresSafeArea()
-                .background(Color(red: 4/255, green: 11/255, blue: 14/255))
+            ZStack {
+                Color(red: 4/255, green: 11/255, blue: 14/255)
+                    .ignoresSafeArea()
+                WebViewContainer(storeManager: storeManager)
+            }
         }
     }
 }
